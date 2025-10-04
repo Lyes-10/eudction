@@ -6,6 +6,7 @@ import 'package:eduction/Auth/pages/otppage.dart';
 import 'package:eduction/Auth/pages/register.dart';
 import 'package:eduction/Auth/pages/usercategories.dart';
 import 'package:eduction/Home/pages/bottonNav.dart';
+import 'package:eduction/Home/pages/contant.dart';
 import 'package:eduction/Home/pages/home.dart';
 import 'package:eduction/started/pages/start.dart';
 import 'package:flutter/material.dart';
@@ -27,7 +28,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const BottomNav(),
+      home: const Home(),
     );
   }
 }

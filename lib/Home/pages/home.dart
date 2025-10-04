@@ -181,8 +181,9 @@ class _HomeState extends ConsumerState<Home> {
   }
 
   final List<Map<String, dynamic>> _courses = [
+
     {
-      'imagePath': 'fl',
+      'imagePath': 'asset/Subtract.png',
       'title': 'الرياضيات للمتوسط',
       'caption': 'شرح مبسط لجميع دروس الرياضيات للطور المتوسط',
       'rank': 3.5,
