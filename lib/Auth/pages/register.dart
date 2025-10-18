@@ -2,7 +2,7 @@ import 'package:animations/animations.dart';
 import 'package:eduction/Auth/pages/login.dart';
 import 'package:eduction/Auth/pages/usercategories.dart';
 import 'package:flutter/gestures.dart';
-import 'package:google_fonts/google_fonts.dart';
+// google_fonts removed to avoid runtime network font fetch in offline/dev
 import 'package:eduction/core/ui/Button.dart';
 import 'package:eduction/core/ui/TextField.dart';
 import 'package:eduction/core/ui/Text_style.dart';
@@ -27,63 +27,68 @@ class _RegisterState extends ConsumerState<Register> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        children: [
-          // List of user types
-          Container(
-            width: double.infinity,
-            height: 300, // Set desired height
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: Image.asset(
-                    'asset/Rectangle 1113.png',
-                    fit: BoxFit.cover,
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // Banner area
+            Container(
+              width: double.infinity,
+              height: 300,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: Image.asset(
+                      'asset/Rectangle 1113.png',
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                ),
-                Positioned.fill(
-                  child: Image.asset(
-                    'asset/Rectangle 1112.png',
-                    fit: BoxFit.cover,
+                  Positioned.fill(
+                    child: Image.asset(
+                      'asset/Rectangle 1112.png',
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                ),
-                Positioned(
-                  right: MediaQuery.of(context).size.width * 0.1,
-                  bottom: MediaQuery.of(context).size.height * 0.1,
-                  child: Container(
-                    margin: EdgeInsets.only(left: 20, top: 30),
-                    constraints: BoxConstraints(maxWidth: 300),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Text(
-                          'إنشاء حساب جديد',
-                          style: GoogleFonts.poppins(
-                            textStyle: AppStyles.head.copyWith(
+                  Positioned(
+                    right: MediaQuery.of(context).size.width * 0.1,
+                    bottom: MediaQuery.of(context).size.height * 0.1,
+                    child: Container(
+                      margin: EdgeInsets.only(left: 20, top: 30),
+                      constraints: BoxConstraints(maxWidth: 300),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            'إنشاء حساب جديد',
+                            style: AppStyles.head.copyWith(
                               color: Colors.white,
                               fontSize: 32,
                             ),
                           ),
-                        ),
-                        SizedBox(height: 8),
-                        Text(
-                          'قم بإنشاء حسابك وابدأ في رفع دروسك وإدارة طلابك بسهولة.',
-                          style: AppStyles.light.copyWith(color: Colors.white),
-                          textAlign: TextAlign.right,
-                          softWrap: true,
-                        ),
-                      ],
+                          SizedBox(height: 8),
+                          Text(
+                            'قم بإنشاء حسابك وابدأ في رفع دروسك وإدارة طلابك بسهولة.',
+                            style: AppStyles.light.copyWith(
+                              color: Colors.white,
+                            ),
+                            textAlign: TextAlign.right,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            child: Align(
-              alignment: Alignment.topRight,
+
+            // Form area
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 12,
+              ),
               child: Column(
-                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -108,11 +113,8 @@ class _RegisterState extends ConsumerState<Register> {
                               dropdownColor: Colors.white,
                               borderRadius: BorderRadius.circular(24),
                               onChanged: (int? newIndex) {
-                                if (newIndex != null) {
-                                  setState(() {
-                                    _selectedTypeIndex = newIndex;
-                                  });
-                                }
+                                if (newIndex != null)
+                                  setState(() => _selectedTypeIndex = newIndex);
                               },
                               selectedItemBuilder: (context) =>
                                   _userTypes.asMap().entries.map((entry) {
@@ -173,6 +175,7 @@ class _RegisterState extends ConsumerState<Register> {
                           ),
                         ),
                       ),
+                      SizedBox(width: 12),
                       Text(
                         'نوع المستخدم',
                         style: AppStyles.light.copyWith(
@@ -224,75 +227,77 @@ class _RegisterState extends ConsumerState<Register> {
                 ],
               ),
             ),
-          ),
 
-          CommonButton(
-            text: 'تسجيل الدخول',
-            onPressed: () {
-              Navigator.of(context).push(
-                PageRouteBuilder(
-                  transitionDuration: Duration(milliseconds: 500),
-                  pageBuilder: (context, animation, secondaryAnimation) =>
-                      Material(
-                        color: Colors.transparent,
-                        child: FadeThroughTransition(
-                          animation: animation,
-                          secondaryAnimation: secondaryAnimation,
-                          child: Usercategories(),
-                        ),
-                      ),
-                ),
-              );
-            },
-            background: Color(0xff2967ED),
-            width: 349,
-            height: 60,
-            borderRadius: 20,
-          ),
-          SizedBox(height: 8),
-          RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: '  لديك حساب بالفعل ؟  ',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.black,
-                  ),
-                ),
-                TextSpan(
-                  text: ' سجل دخول',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.blue,
-                  ),
-                  recognizer: TapGestureRecognizer()
-                    ..onTap = () {
-                      Navigator.of(context).push(
-                        PageRouteBuilder(
-                          transitionDuration: Duration(milliseconds: 500),
-                          pageBuilder:
-                              (context, animation, secondaryAnimation) =>
-                                  Material(
-                                    color: Colors.transparent,
-                                    child: FadeScaleTransition(
-                                      animation: animation,
-                                      child: Login(),
-                                    ),
-                                  ),
-                        ),
-                      );
-                    },
-                ),
-              ],
+            Center(
+              child: CommonButton(
+                text: 'تسجيل الدخول',
+                onPressed: () {
+                  Navigator.of(context).push(
+                    PageRouteBuilder(
+                      transitionDuration: Duration(milliseconds: 500),
+                      pageBuilder: (context, animation, secondaryAnimation) =>
+                          Material(
+                            color: Colors.transparent,
+                            child: FadeThroughTransition(
+                              animation: animation,
+                              secondaryAnimation: secondaryAnimation,
+                              child: Usercategories(),
+                            ),
+                          ),
+                    ),
+                  );
+                },
+                background: Color(0xff2967ED),
+                width: 349,
+                height: 60,
+                borderRadius: 20,
+              ),
             ),
-          ),
-          SizedBox(height: 40),
-
-          // ...existing code...
-        ],
+            SizedBox(height: 8),
+            Center(
+              child: RichText(
+                text: TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '  لديك حساب بالفعل ؟  ',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.black,
+                      ),
+                    ),
+                    TextSpan(
+                      text: ' سجل دخول',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blue,
+                      ),
+                      recognizer: TapGestureRecognizer()
+                        ..onTap = () {
+                          Navigator.of(context).push(
+                            PageRouteBuilder(
+                              transitionDuration: Duration(milliseconds: 500),
+                              pageBuilder:
+                                  (context, animation, secondaryAnimation) =>
+                                      Material(
+                                        color: Colors.transparent,
+                                        child: FadeScaleTransition(
+                                          animation: animation,
+                                          child: Login(),
+                                        ),
+                                      ),
+                            ),
+                          );
+                        },
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(height: 40),
+          ],
+        ),
       ),
     );
   }

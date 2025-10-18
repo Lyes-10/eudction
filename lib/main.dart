@@ -8,8 +8,12 @@ import 'package:eduction/Auth/pages/usercategories.dart';
 import 'package:eduction/Home/pages/bottonNav.dart';
 import 'package:eduction/Home/pages/contant.dart';
 import 'package:eduction/Home/pages/home.dart';
+import 'package:eduction/Home/pages_St/Home_st.dart';
+import 'package:eduction/Home/pages_St/bottonNav_st.dart';
+import 'package:eduction/Home/pages_St/video.dart';
 import 'package:eduction/started/pages/start.dart';
 import 'package:flutter/material.dart';
+import 'package:eduction/core/ui/config/theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 void main() {
@@ -25,10 +29,10 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Educational App',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const Home(),
+      theme: AppTheme.lighttheme,
+      darkTheme: AppTheme.darktheme,
+      themeMode: ThemeMode.system,
+      home: Start(),
     );
   }
 }

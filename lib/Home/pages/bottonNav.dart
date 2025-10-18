@@ -1,4 +1,6 @@
 import 'package:eduction/Home/pages/Home.dart';
+import 'package:eduction/Home/pages/contant.dart';
+import 'package:eduction/core/ui/config/AppColor.dart';
 import 'package:flutter/material.dart';
 import 'package:animations/animations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,7 +18,7 @@ class _BottomNavState extends ConsumerState<BottomNav> {
 
   static final List<Widget> _pages = <Widget>[
     Home(),
-    Center(child: Text('المحتوى', style: TextStyle(fontSize: 24))),
+    Contant(),
 
     Center(child: Text('الصفوف', style: TextStyle(fontSize: 24))),
     Center(child: Text('الإحصائيات', style: TextStyle(fontSize: 24))),
@@ -40,7 +42,7 @@ class _BottomNavState extends ConsumerState<BottomNav> {
             animation: animation,
             secondaryAnimation: secondaryAnimation,
             child: child,
-            fillColor: Colors.black,
+            fillColor: Theme.of(context).colorScheme.background,
           );
         },
         child: _pages[_selectedIndex],
@@ -53,7 +55,7 @@ class _BottomNavState extends ConsumerState<BottomNav> {
           height: 72,
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              colors: [Color(0xFF2867EC), Color(0xFF579BF8)],
+              colors: [AppColor.primary, AppColor.secondary],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
@@ -64,13 +66,16 @@ class _BottomNavState extends ConsumerState<BottomNav> {
             onPressed: () {
               // Implement search action here if needed
             },
-            child: Icon(Icons.search, color: Colors.white),
+            child: Icon(
+              Icons.search,
+              color: Theme.of(context).colorScheme.onPrimary,
+            ),
             tooltip: 'بحث',
           ),
         ),
       ),
       bottomNavigationBar: BottomAppBar(
-        color: Colors.white,
+        color: Theme.of(context).colorScheme.surface,
         shape: const CircularNotchedRectangle(),
         notchMargin: 8.0,
         child: SizedBox(
@@ -89,15 +94,15 @@ class _BottomNavState extends ConsumerState<BottomNav> {
                         Icon(
                           Icons.home,
                           color: _selectedIndex == 0
-                              ? Color(0xff498BF4)
-                              : Colors.black,
+                              ? AppColor.primary
+                              : Theme.of(context).colorScheme.onBackground,
                         ),
                         Text(
                           'الرئيسية',
                           style: TextStyle(
                             color: _selectedIndex == 0
-                                ? Color(0xff498BF4)
-                                : Colors.black,
+                                ? AppColor.primary
+                                : Theme.of(context).colorScheme.onBackground,
                           ),
                         ),
                       ],
@@ -112,26 +117,43 @@ class _BottomNavState extends ConsumerState<BottomNav> {
                         Icon(
                           Icons.menu_book,
                           color: _selectedIndex == 1
-                              ? Color(0xff498BF4)
-                              : Colors.black,
+                              ? AppColor.primary
+                              : Theme.of(context).colorScheme.onBackground,
                         ),
                         Text(
                           'المحتوى',
                           style: TextStyle(
                             color: _selectedIndex == 1
-                                ? Color(0xff498BF4)
-                                : Colors.black,
+                                ? AppColor.primary
+                                : Theme.of(context).colorScheme.onBackground,
                           ),
                         ),
                       ],
                     ),
                   ),
+                  // spacer for the center FAB
+                  SizedBox(width: 48),
                   MaterialButton(
                     minWidth: 40,
                     onPressed: () => _onItemTapped(2),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
-                      children: [],
+                      children: [
+                        Icon(
+                          Icons.class_,
+                          color: _selectedIndex == 2
+                              ? AppColor.primary
+                              : Theme.of(context).colorScheme.onBackground,
+                        ),
+                        Text(
+                          'الصفوف',
+                          style: TextStyle(
+                            color: _selectedIndex == 2
+                                ? AppColor.primary
+                                : Theme.of(context).colorScheme.onBackground,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                   MaterialButton(
@@ -141,40 +163,17 @@ class _BottomNavState extends ConsumerState<BottomNav> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Icon(
-                          Icons.class_,
-                          color: _selectedIndex == 3
-                              ? Color(0xff498BF4)
-                              : Colors.black,
-                        ),
-                        Text(
-                          'الصفوف',
-                          style: TextStyle(
-                            color: _selectedIndex == 3
-                                ? Color(0xff498BF4)
-                                : Colors.black,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  MaterialButton(
-                    minWidth: 40,
-                    onPressed: () => _onItemTapped(4),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
                           Icons.bar_chart,
-                          color: _selectedIndex == 4
-                              ? Color(0xff498BF4)
-                              : Colors.black,
+                          color: _selectedIndex == 3
+                              ? AppColor.primary
+                              : Theme.of(context).colorScheme.onBackground,
                         ),
                         Text(
                           'الإحصائيات',
                           style: TextStyle(
-                            color: _selectedIndex == 4
-                                ? Color(0xff498BF4)
-                                : Colors.black,
+                            color: _selectedIndex == 3
+                                ? AppColor.primary
+                                : Theme.of(context).colorScheme.onBackground,
                           ),
                         ),
                       ],

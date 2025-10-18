@@ -1,5 +1,8 @@
 import 'package:animations/animations.dart';
 import 'package:eduction/Auth/pages/forgetpassword.dart';
+import 'package:eduction/Auth/pages/register.dart';
+import 'package:eduction/Home/pages_St/Home_st.dart';
+import 'package:eduction/Home/pages_St/bottonNav_st.dart';
 import 'package:eduction/core/ui/Button.dart';
 import 'package:eduction/core/ui/TextField.dart';
 import 'package:eduction/core/ui/Text_style.dart';
@@ -132,7 +135,21 @@ class _LoginState extends ConsumerState<Login> {
           SizedBox(height: 24),
           CommonButton(
             text: 'تسجيل الدخول',
-            onPressed: () {},
+            onPressed: () {
+              Navigator.of(context).push(
+                PageRouteBuilder(
+                  transitionDuration: Duration(milliseconds: 500),
+                  pageBuilder: (context, animation, secondaryAnimation) =>
+                      Material(
+                        color: Colors.transparent,
+                        child: FadeScaleTransition(
+                          animation: animation,
+                          child: BottomNavSt(),
+                        ),
+                      ),
+                ),
+              );
+            },
             background: Color(0xff2967ED),
             width: 349,
             height: 60,
@@ -140,21 +157,38 @@ class _LoginState extends ConsumerState<Login> {
           ),
           SizedBox(height: 8),
 
-          RichText(
-            text: TextSpan(
-              children: [
-                TextSpan(
-                  text: '  لديك حساب بالفعل ؟  ',
-                  style: AppStyles.light.copyWith(color: Color(0xff6B7280)),
+          GestureDetector(
+            onTap: () {
+              Navigator.of(context).push(
+                PageRouteBuilder(
+                  transitionDuration: Duration(milliseconds: 500),
+                  pageBuilder: (context, animation, secondaryAnimation) =>
+                      Material(
+                        color: Colors.transparent,
+                        child: FadeScaleTransition(
+                          animation: animation,
+                          child: Register(),
+                        ),
+                      ),
                 ),
-                TextSpan(
-                  text: 'تسجيل الدخول',
-                  style: AppStyles.light.copyWith(
-                    color: Color(0xff2967ED),
-                    fontWeight: FontWeight.bold,
+              );
+            },
+            child: RichText(
+              text: TextSpan(
+                children: [
+                  TextSpan(
+                    text: 'ليس لدي حساب ؟ ',
+                    style: AppStyles.light.copyWith(color: Color(0xff6B7280)),
                   ),
-                ),
-              ],
+                  TextSpan(
+                    text: ' أنشاء حساب جديد',
+                    style: AppStyles.light.copyWith(
+                      color: Color(0xff2967ED),
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           SizedBox(height: 50),

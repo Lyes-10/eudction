@@ -1,6 +1,7 @@
 import 'package:eduction/core/ui/Text_style.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'notifcation.dart';
 
 class Home extends ConsumerStatefulWidget {
   const Home({super.key});
@@ -181,7 +182,6 @@ class _HomeState extends ConsumerState<Home> {
   }
 
   final List<Map<String, dynamic>> _courses = [
-
     {
       'imagePath': 'asset/Subtract.png',
       'title': 'الرياضيات للمتوسط',
@@ -238,7 +238,11 @@ class _HomeState extends ConsumerState<Home> {
                           color: Color(0XFFF5F7FF),
                         ),
                         child: IconButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(builder: (_) => Notifcation()),
+                            );
+                          },
                           icon: Icon(
                             Icons.notifications_none,
                             size: 30,
@@ -412,23 +416,19 @@ class _HomeState extends ConsumerState<Home> {
                   ),
                   SizedBox(height: 24),
                   // Example Course Cards with ListView.builder
-                  SizedBox(
-                    height: 400, // Adjust as needed for your layout
-                    child: ListView.builder(
-                      physics: BouncingScrollPhysics(),
-                      itemCount: _courses.length,
-                      itemBuilder: (context, index) {
-                        final course = _courses[index];
-                        return _courseCard(
-                          imagePath: course['imagePath'],
-                          title: course['title'],
-                          caption: course['caption'],
-                          rank: course['rank'],
-                          videos: course['videos'],
-                          doctor: course['doctor'],
-                        );
-                      },
-                    ),
+                  // Render course cards inline so the whole page scrolls as one
+                  Column(
+                    children: List.generate(_courses.length, (index) {
+                      final course = _courses[index];
+                      return _courseCard(
+                        imagePath: course['imagePath'],
+                        title: course['title'],
+                        caption: course['caption'],
+                        rank: course['rank'],
+                        videos: course['videos'],
+                        doctor: course['doctor'],
+                      );
+                    }),
                   ),
                 ],
               ),
