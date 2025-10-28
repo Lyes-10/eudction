@@ -1,4 +1,5 @@
 import 'package:eduction/Home/pages/Home.dart';
+import 'package:eduction/Home/pages/classes.dart';
 import 'package:eduction/Home/pages/contant.dart';
 import 'package:eduction/core/ui/config/AppColor.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +21,7 @@ class _BottomNavState extends ConsumerState<BottomNav> {
     Home(),
     Contant(),
 
-    Center(child: Text('الصفوف', style: TextStyle(fontSize: 24))),
+    Classes(),
     Center(child: Text('الإحصائيات', style: TextStyle(fontSize: 24))),
   ];
 

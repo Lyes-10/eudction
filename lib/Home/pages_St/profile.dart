@@ -1,3 +1,4 @@
+import 'package:eduction/Home/pages_St/Rells.dart';
 import 'package:eduction/core/ui/Button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -136,7 +137,7 @@ class ProfileStPage extends ConsumerWidget {
                         Icons.video_library,
                         'ريلز المحفوظة',
                         'مقاطع محفوظة للمشاهدة لاحقًا',
-                        SavedReelsPage(),
+                        Rells(),
                       ),
                       _divider(ctx),
                       _profileMenuItem(
@@ -978,11 +979,203 @@ class SettingsPage extends StatelessWidget {
 }
 
 class HelpPage extends StatelessWidget {
+  const HelpPage({super.key});
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: Text('المساعدة / FAQ')),
-    body: Center(child: Text('المساعدة')),
-  );
+  Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final textColor = isDark ? Colors.white : Colors.black87;
+    final backgroundColor = isDark ? const Color(0xFF121212) : Colors.white;
+
+    return Scaffold(
+      backgroundColor: backgroundColor,
+      appBar: AppBar(
+        backgroundColor: backgroundColor,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back_ios, size: 20),
+          color: textColor,
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: Text(
+          'المساعدة',
+          style: TextStyle(
+            fontFamily: 'Droid Arabic Kufi',
+            fontSize: 18,
+            color: textColor,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        centerTitle: true,
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // FAQ Section
+              _buildExpansionTile(
+                title: 'كيف أغير كلمة المرور؟',
+                content:
+                    'لتغيير كلمة المرور، انتقل إلى صفحة الإعدادات 🔑 ثم اختر "تغيير كلمة المرور". '
+                    'أدخل كلمة المرور الحالية ثم الجديدة واضغط على زر "تحديث كلمة المرور". '
+                    'إذا نسيت كلمة المرور، يمكنك استخدام خيار "نسيت كلمة المرور" لتعيين كلمة جديدة عبر بريدك الإلكتروني.',
+                isDark: isDark,
+              ),
+              const SizedBox(height: 4),
+              _buildExpansionTile(
+                title: 'كيف أضيف درسًا جديدًا؟',
+                content:
+                    'يمكنك إضافة درس جديد من خلال صفحة "دروسي"، ثم النقر على زر "+" وإدخال تفاصيل الدرس.',
+                isDark: isDark,
+              ),
+              const SizedBox(height: 4),
+              _buildExpansionTile(
+                title: 'كيف أشارك رابط الإحالة الخاص بي؟',
+                content:
+                    'اذهب إلى صفحة "الإحالات"، واضغط على "مشاركة رابط الإحالة" لنسخه أو مشاركته مباشرة.',
+                isDark: isDark,
+              ),
+              const SizedBox(height: 4),
+              _buildExpansionTile(
+                title: 'كيف أسحب أرباحي؟',
+                content:
+                    'يمكنك سحب الأرباح من صفحة "الأرباح"، ثم النقر على "سحب الآن" وإدخال تفاصيل الحساب البنكي.',
+                isDark: isDark,
+              ),
+              const SizedBox(height: 20),
+              Divider(
+                color: isDark ? Colors.grey.shade700 : Colors.grey.shade300,
+              ),
+              const SizedBox(height: 16),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.end,
+                children: [
+                  Text(
+                    'تواصل معنا',
+                    style: TextStyle(
+                      fontFamily: 'Droid Arabic Kufi',
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: textColor,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+
+              // Contact form
+              _buildTextField('الاسم الكامل', isDark),
+              const SizedBox(height: 12),
+              _buildTextField('الإيميل الخاص بك', isDark),
+              const SizedBox(height: 12),
+              _buildTextField('اكتب ماذا تريد', isDark, maxLines: 4),
+
+              const SizedBox(height: 20),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: SizedBox(
+                  height: 48,
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColor.primary,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    onPressed: () {},
+                    icon: const Icon(Icons.send, color: Colors.white),
+                    label: Text(
+                      'إرسال',
+                      style: TextStyle(
+                        fontFamily: 'Droid Arabic Kufi',
+                        fontSize: 16,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 30),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildExpansionTile({
+    required String title,
+    required String content,
+    required bool isDark,
+  }) {
+    return Theme(
+      data: ThemeData().copyWith(dividerColor: Colors.transparent),
+      child: Card(
+        color: isDark ? const Color(0xFF1E1E1E) : const Color(0xFFFfffff),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        child: ExpansionTile(
+          tilePadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+          childrenPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 8,
+          ),
+          title: Text(
+            title,
+            style: TextStyle(
+              fontFamily: 'Droid Arabic Kufi',
+              fontSize: 14,
+              color: isDark ? Colors.white : Colors.black87,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          iconColor: AppColor.primary,
+          collapsedIconColor: AppColor.primary,
+          children: [
+            Text(
+              content,
+              textAlign: TextAlign.justify,
+              style: TextStyle(
+                fontFamily: 'Droid Arabic Kufi',
+                fontSize: 13,
+                color: isDark ? Colors.grey.shade300 : Colors.grey.shade700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTextField(String hint, bool isDark, {int maxLines = 1}) {
+    return TextField(
+      maxLines: maxLines,
+      textAlign: TextAlign.right,
+      style: TextStyle(
+        fontFamily: 'Droid Arabic Kufi',
+        color: isDark ? Colors.white : Colors.black87,
+      ),
+      decoration: InputDecoration(
+        hintText: hint,
+        hintStyle: TextStyle(
+          fontFamily: 'Droid Arabic Kufi',
+          color: isDark ? Colors.grey.shade400 : Colors.grey.shade600,
+          fontSize: 13,
+        ),
+        filled: true,
+        fillColor: isDark ? const Color(0xFF1E1E1E) : const Color(0xFFF5F5F5),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 10,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide.none,
+        ),
+      ),
+    );
+  }
 }
 
 class TermsPage extends StatelessWidget {

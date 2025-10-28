@@ -176,7 +176,7 @@ class _CouresState extends ConsumerState<Coures> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('دوراتي', style: TextStyle(color: Colors.black)),
+        title: Text('دوراتي', style: TextStyle(color: Colors.black,fontFamily: 'Droid Arabic Kufi',)),
         backgroundColor: Colors.transparent,
         elevation: 0,
         iconTheme: IconThemeData(color: Colors.black87),
@@ -213,6 +213,7 @@ class _CouresState extends ConsumerState<Coures> {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
+                        fontFamily: 'Droid Arabic Kufi',
                       ),
                     ),
                   ),
@@ -239,6 +240,7 @@ class _CouresState extends ConsumerState<Coures> {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
+                        fontFamily: 'Droid Arabic Kufi',
                       ),
                     ),
                   ),
@@ -265,6 +267,7 @@ class _CouresState extends ConsumerState<Coures> {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
+                        fontFamily: 'Droid Arabic Kufi',
                       ),
                     ),
                   ),

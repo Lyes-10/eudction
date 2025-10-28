@@ -11,11 +11,6 @@ import 'package:flutter/gestures.dart';
 import 'package:eduction/Auth/pages/login.dart';
 import 'package:animations/animations.dart';
 
-// Import your Login page
-
-// Import for TapGestureRecognizer
-// Import your Login page
-
 class Start extends ConsumerStatefulWidget {
   const Start({super.key});
 
@@ -77,6 +72,7 @@ class _StartState extends ConsumerState<Start> {
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
                               color: Theme.of(context).colorScheme.primary,
+                              fontFamily: 'Droid Arabic Kufi',
                             ),
                           ),
                           TextSpan(
@@ -85,6 +81,7 @@ class _StartState extends ConsumerState<Start> {
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
                               color: Theme.of(context).colorScheme.onBackground,
+                              fontFamily: 'Droid Arabic Kufi',
                             ),
                           ),
                         ],
@@ -131,6 +128,7 @@ class _StartState extends ConsumerState<Start> {
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                               color: Theme.of(context).colorScheme.onBackground,
+                              fontFamily: 'Droid Arabic Kufi',
                             ),
                           ),
                           TextSpan(
@@ -139,6 +137,7 @@ class _StartState extends ConsumerState<Start> {
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                               color: Theme.of(context).colorScheme.primary,
+                              fontFamily: 'Droid Arabic Kufi',
                             ),
                             recognizer: TapGestureRecognizer()
                               ..onTap = () {

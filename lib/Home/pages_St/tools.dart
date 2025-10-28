@@ -93,6 +93,7 @@ class ToolsStPage extends ConsumerWidget {
           style: TextStyle(
             color: Theme.of(context).colorScheme.onBackground,
             fontSize: 22,
+            fontFamily: 'Droid Arabic Kufi',
           ),
         ),
         centerTitle: true,
@@ -219,6 +220,7 @@ class ToolsStPage extends ConsumerWidget {
                             : Theme.of(context).textTheme.bodyMedium?.color,
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
+                        fontFamily: 'Droid Arabic Kufi',
                       ),
                     ),
                   ),
@@ -245,6 +247,7 @@ class ToolsStPage extends ConsumerWidget {
                   'ألبوم بطاقات',
                   style: TextStyle(
                     fontSize: 18,
+                    fontFamily: 'Droid Arabic Kufi',
                     fontWeight: FontWeight.bold,
                     color: Theme.of(context).textTheme.bodyMedium?.color,
                   ),
@@ -318,7 +321,7 @@ class ToolsStPage extends ConsumerWidget {
           Center(
             child: Text(
               'بطاقة ${index + 1}',
-              style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
+              style: TextStyle(color: textColor, fontWeight: FontWeight.bold,fontFamily: 'Droid Arabic Kufi',),
             ),
           ),
           Align(
@@ -405,6 +408,7 @@ class ToolsStPage extends ConsumerWidget {
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: Theme.of(context).textTheme.bodyMedium?.color,
+                          fontFamily: 'Droid Arabic Kufi',
                         ),
                       ),
                       SizedBox(height: 8),
@@ -424,6 +428,7 @@ class ToolsStPage extends ConsumerWidget {
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Colors.grey[600],
+                                  fontFamily: 'Droid Arabic Kufi',
                                 ),
                               ),
                             ],
@@ -442,6 +447,7 @@ class ToolsStPage extends ConsumerWidget {
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Colors.grey[600],
+                                  fontFamily: 'Droid Arabic Kufi',
                                 ),
                               ),
                             ],

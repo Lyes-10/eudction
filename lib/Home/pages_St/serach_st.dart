@@ -57,6 +57,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           color: Color(0xFF2866ED),
+                          fontFamily: 'Droid Arabic Kufi',
                         ),
                       ),
                     ),
@@ -83,7 +84,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
                 SizedBox(height: 6),
                 Text(
                   course['caption'],
-                  style: TextStyle(fontSize: 13, color: Colors.grey[700]),
+                  style: TextStyle(fontSize: 13, color: Colors.grey[700],fontFamily: 'Droid Arabic Kufi',),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -119,6 +120,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
                                   color: Color(0xFF2AA9FB),
+                                  fontFamily: 'Droid Arabic Kufi',
                                 ),
                               ),
                             ],
@@ -152,6 +154,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
                                   color: Color(0xFF2AA9FB),
+                                  fontFamily: 'Droid Arabic Kufi',
                                 ),
                               ),
                             ],
@@ -186,6 +189,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
                                   color: Color(0xFF2AA9FB),
+                                  fontFamily: 'Droid Arabic Kufi',
                                 ),
                               ),
                             ],
@@ -216,6 +220,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
                                   fontSize: 13,
                                   fontWeight: FontWeight.w700,
                                   color: Color(0xFF2AA9FB),
+                                  fontFamily: 'Droid Arabic Kufi',
                                 ),
                               ),
                             ],
@@ -263,15 +268,15 @@ class _SerachStState extends ConsumerState<SerachSt> {
                       ),
                       child: Text(
                         '${course['videos'] ?? 0} فيديو',
-                        style: TextStyle(fontSize: 12, color: Colors.black87),
+                        style: TextStyle(fontSize: 12, color: Colors.black87,fontFamily: 'Droid Arabic Kufi',),
                       ),
                     ),
                     SizedBox(width: 12),
-                    Icon(Icons.access_time, size: 16, color: Colors.black54),
+                    Icon(Icons.access_time, size: 16, color: Colors.black54,),
                     SizedBox(width: 4),
                     Text(
                       '${course['duration']}',
-                      style: TextStyle(fontSize: 13, color: Colors.black54),
+                      style: TextStyle(fontSize: 13, color: Colors.black54,fontFamily: 'Droid Arabic Kufi',),
                     ),
                   ],
                 ),
@@ -321,7 +326,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
       appBar: AppBar(
         title: Text(
           'البحث',
-          style: TextStyle(color: Colors.black, fontSize: 24),
+          style: TextStyle(color: Colors.black, fontSize: 24,fontFamily: 'Droid Arabic Kufi',),
         ),
         centerTitle: true,
         backgroundColor: Colors.transparent,
@@ -531,6 +536,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
+                                  fontFamily: 'Droid Arabic Kufi',
                                 ),
                               ),
                             ),
@@ -561,6 +567,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
+                                  fontFamily: 'Droid Arabic Kufi',
                                 ),
                               ),
                             ),
@@ -591,6 +598,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w600,
+                                  fontFamily: 'Droid Arabic Kufi',
                                 ),
                               ),
                             ),
@@ -639,6 +647,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
+                            fontFamily: 'Droid Arabic Kufi',
                           ),
                         ),
                       ),
@@ -693,6 +702,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
+                            fontFamily: 'Droid Arabic Kufi',
                           ),
                         ),
                       ),
@@ -746,6 +756,7 @@ class _SerachStState extends ConsumerState<SerachSt> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
+                            fontFamily: 'Droid Arabic Kufi',
                           ),
                         ),
                       ),
@@ -883,6 +894,7 @@ Widget _libraryItemCard({
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
+                                fontFamily: 'Droid Arabic Kufi',
                               ),
                             ),
                           ],
@@ -907,6 +919,7 @@ Widget _libraryItemCard({
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: Color(0xFF2866ED),
+                                fontFamily: 'Droid Arabic Kufi',
                               ),
                             ),
                           )
@@ -927,6 +940,7 @@ Widget _libraryItemCard({
                                     fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                     color: Color(0xFF2866ED),
+                                    fontFamily: 'Droid Arabic Kufi',
                                   ),
                                 ),
                                 SizedBox(width: 6),
@@ -1096,6 +1110,7 @@ class DetailPage extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
+                              fontFamily: 'Droid Arabic Kufi',
                             ),
                           ),
                         ],
@@ -1115,6 +1130,7 @@ class DetailPage extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
+                              fontFamily: 'Droid Arabic Kufi',
                             ),
                           ),
                         ],
@@ -1152,6 +1168,7 @@ class DetailPage extends StatelessWidget {
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: Color(0xFF2AA9FB),
+                                fontFamily: 'Droid Arabic Kufi',
                               ),
                             ),
                           ],
@@ -1182,6 +1199,7 @@ class DetailPage extends StatelessWidget {
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: Color(0xFF2AA9FB),
+                                fontFamily: 'Droid Arabic Kufi',
                               ),
                             ),
                           ],
@@ -1215,6 +1233,7 @@ class DetailPage extends StatelessWidget {
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: Color(0xFF2AA9FB),
+                                fontFamily: 'Droid Arabic Kufi',
                               ),
                             ),
                           ],
@@ -1245,6 +1264,7 @@ class DetailPage extends StatelessWidget {
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
                                 color: Color(0xFF2AA9FB),
+                                fontFamily: 'Droid Arabic Kufi',
                               ),
                             ),
                           ],
@@ -1454,6 +1474,7 @@ Widget _libraryItemCard1({
                                     fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                     color: Color(0xFF2866ED),
+                                    fontFamily: 'Droid Arabic Kufi',
                                   ),
                                 ),
                                 SizedBox(width: 6),
@@ -1565,6 +1586,7 @@ class DetailPage2 extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
+                            fontFamily: 'Droid Arabic Kufi',
                           ),
                         ),
                         SizedBox(height: 8),
@@ -1576,6 +1598,7 @@ class DetailPage2 extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
+                                fontFamily: 'Droid Arabic Kufi',
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -1615,6 +1638,7 @@ class DetailPage2 extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
+                                fontFamily: 'Droid Arabic Kufi',
                               ),
                             ),
                           ],
@@ -1637,6 +1661,7 @@ class DetailPage2 extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
+                                fontFamily: 'Droid Arabic Kufi',
                               ),
                             ),
                           ],
@@ -1662,6 +1687,7 @@ class DetailPage2 extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
+                                fontFamily: 'Droid Arabic Kufi',
                               ),
                             ),
                           ],
@@ -1684,6 +1710,7 @@ class DetailPage2 extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,
+                                fontFamily: 'Droid Arabic Kufi',
                               ),
                             ),
                           ],
@@ -1704,6 +1731,7 @@ class DetailPage2 extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
+                        fontFamily: 'Droid Arabic Kufi',
                       ),
                     ),
                   ],
@@ -1722,6 +1750,7 @@ class DetailPage2 extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
+                        fontFamily: 'Droid Arabic Kufi',
                       ),
                     ),
                   ],
@@ -1739,6 +1768,7 @@ class DetailPage2 extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
+                        fontFamily: 'Droid Arabic Kufi',
                       ),
                     ),
                   ],

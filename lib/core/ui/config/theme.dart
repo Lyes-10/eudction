@@ -11,7 +11,7 @@ class AppTheme {
     primaryColor: AppColor.primary,
     scaffoldBackgroundColor: AppColor.lightbackground,
     brightness: Brightness.light,
-    fontFamily: 'Satoshi',
+    fontFamily: 'Droid Arabic Kufi',
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.transparent,
       elevation: 0,
@@ -50,7 +50,7 @@ class AppTheme {
     primaryColor: AppColor.primary,
     scaffoldBackgroundColor: AppColor.darkbackground,
     brightness: Brightness.dark,
-    fontFamily: 'Satoshi',
+    fontFamily: 'Droid Arabic Kufi',
     appBarTheme: AppBarTheme(
       backgroundColor: Colors.transparent,
       elevation: 0,

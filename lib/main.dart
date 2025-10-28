@@ -1,23 +1,13 @@
-import 'package:eduction/Auth/pages/congration.dart';
-import 'package:eduction/Auth/pages/forgetpassword.dart';
-import 'package:eduction/Auth/pages/login.dart';
-import 'package:eduction/Auth/pages/newpssword.dart';
-import 'package:eduction/Auth/pages/otppage.dart';
-import 'package:eduction/Auth/pages/register.dart';
-import 'package:eduction/Auth/pages/usercategories.dart';
-import 'package:eduction/Home/pages/bottonNav.dart';
-import 'package:eduction/Home/pages/contant.dart';
-import 'package:eduction/Home/pages/home.dart';
-import 'package:eduction/Home/pages_St/Home_st.dart';
-import 'package:eduction/Home/pages_St/bottonNav_st.dart';
-import 'package:eduction/Home/pages_St/video.dart';
+
 import 'package:eduction/started/pages/start.dart';
 import 'package:flutter/material.dart';
 import 'package:eduction/core/ui/config/theme.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   runApp(ProviderScope(child: const MyApp()));
+  GoogleFonts.config.allowRuntimeFetching = true;
 }
 
 class MyApp extends StatelessWidget {
@@ -32,7 +22,7 @@ class MyApp extends StatelessWidget {
       theme: AppTheme.lighttheme,
       darkTheme: AppTheme.darktheme,
       themeMode: ThemeMode.system,
-      home: Start(),
+      home: Start()
     );
   }
 }
